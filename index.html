@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#e63312"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Bhagyoday AP"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="description" content="Premium two-wheeler spare parts for Honda, TVS, Bajaj, Hero & more"/>
+  <title>Bhagyoday Auto Parts</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Teko:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-cog fa-spin-slow"></i></div>
+      <div class="logo-text">
+        <span class="logo-main">Bhagyoday</span>
+        <span class="logo-sub">Auto Parts</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#home" class="nav-link active" onclick="showSection('home')">Home</a>
+      <a href="#products" class="nav-link" onclick="showSection('products')">Products</a>
+      <a href="#brands" class="nav-link" onclick="showSection('brands')">Brands</a>
+      <a href="#contact" class="nav-link" onclick="showSection('contact')">Contact</a>
+    </nav>
+    <div id="customerHeaderBtn">
+      <button class="customer-login-btn" onclick="openCustomerLogin()">
+        <i class="fas fa-user-circle"></i> <span>Login</span>
+      </button>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="admin-btn" onclick="openAdminPanel()">
+      <i class="fas fa-lock"></i> Employee Login
+    </button>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showSection('home'); toggleMobileMenu()">Home</a>
+    <a href="#" onclick="showSection('products'); toggleMobileMenu()">Products</a>
+    <a href="#" onclick="showSection('brands'); toggleMobileMenu()">Brands</a>
+    <a href="#" onclick="showSection('contact'); toggleMobileMenu()">Contact</a>
+    <a href="#" onclick="openCustomerLogin(); toggleMobileMenu()">Customer Login</a>
+    <a href="#" onclick="openAdminPanel(); toggleMobileMenu()">Employee Login</a>
+  </div>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home" class="section active">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="gear gear1"><i class="fas fa-cog"></i></div>
+      <div class="gear gear2"><i class="fas fa-cog"></i></div>
+      <div class="gear gear3"><i class="fas fa-circle-notch"></i></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tagline">Your Trusted Two-Wheeler Parts Supplier</p>
+      <h1 class="hero-title">Premium <span>Auto Parts</span><br/>for Every Ride</h1>
+      <p class="hero-desc">Quality spare parts for Honda, TVS, Bajaj, Hero & more. Engine parts, oils, tires, helmets — all under one roof.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showSection('products')">Explore Products <i class="fas fa-arrow-right"></i></button>
+        <button class="btn-outline" onclick="showSection('brands')">Browse Brands</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Products</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Top Brands</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Years Trust</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="wheel-graphic">
+        <i class="fas fa-dharmachakra"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Quick Links -->
+  <div class="categories-strip">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterByCategory('Oil & Lubricants')">
+        <div class="cat-icon"><i class="fas fa-oil-can"></i></div>
+        <span>Oil & Lubricants</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Brake Parts')">
+        <div class="cat-icon"><i class="fas fa-circle-stop"></i></div>
+        <span>Brake Parts</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Tyres')">
+        <div class="cat-icon"><i class="fas fa-circle-dot"></i></div>
+        <span>Tyres</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Engine Parts')">
+        <div class="cat-icon"><i class="fas fa-gears"></i></div>
+        <span>Engine Parts</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Helmets')">
+        <div class="cat-icon"><i class="fas fa-hard-hat"></i></div>
+        <span>Helmets</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Electrical')">
+        <div class="cat-icon"><i class="fas fa-bolt"></i></div>
+        <span>Electrical</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Body Parts')">
+        <div class="cat-icon"><i class="fas fa-wrench"></i></div>
+        <span>Body Parts</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Accessories')">
+        <div class="cat-icon"><i class="fas fa-star"></i></div>
+        <span>Accessories</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <div class="featured-section">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="section">
+  <div class="page-header">
+    <h2>All Products</h2>
+    <p>Browse our complete range of two-wheeler spare parts</p>
+  </div>
+  <div class="filter-bar">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search products..." oninput="renderProducts()"/>
+    </div>
+    <select id="brandFilter" onchange="renderProducts();populateModelFilter()"><option value="">All Brands</option></select>
+    <select id="modelFilter" onchange="renderProducts()"><option value="">All Models</option></select>
+    <select id="categoryFilter" onchange="renderProducts()"><option value="">All Categories</option></select>
+    <button class="btn-reset" onclick="resetFilters()"><i class="fas fa-rotate-left"></i> Reset</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+  <div class="no-results" id="noResults" style="display:none;">
+    <i class="fas fa-box-open"></i>
+    <p>No products found. Try a different search or filter.</p>
+  </div>
+</section>
+
+<!-- BRANDS SECTION -->
+<section id="brands" class="section">
+  <div class="page-header">
+    <h2>Our Brands</h2>
+    <p>Genuine & compatible parts for all leading two-wheeler brands</p>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-card" onclick="filterByBrand('Honda')">
+      <div class="brand-logo honda">H</div>
+      <h3>Honda</h3>
+      <p>Activa, Shine, Unicorn, CB Series</p>
+      <span class="brand-count" id="cnt-Honda">0 Products</span>
+    </div>
+    <div class="brand-card" onclick="filterByBrand('TVS')">
+      <div class="brand-logo tvs">T</div>
+      <h3>TVS</h3>
+      <p>Apache, Jupiter, Star City, Ntorq</p>
+      <span class="brand-count" id="cnt-TVS">0 Products</span>
+    </div>
+    <div class="brand-card" onclick="filterByBrand('Bajaj')">
+      <div class="brand-logo bajaj">B</div>
+      <h3>Bajaj</h3>
+      <p>Pulsar, Platina, CT100, Avenger</p>
+      <span class="brand-count" id="cnt-Bajaj">0 Products</span>
+    </div>
+    <div class="brand-card" onclick="filterByBrand('Hero')">
+      <div class="brand-logo hero">H2</div>
+      <h3>Hero</h3>
+      <p>Splendor, HF Deluxe, Passion, Glamour</p>
+      <span class="brand-count" id="cnt-Hero">0 Products</span>
+    </div>
+    <div class="brand-card" onclick="filterByBrand('Royal Enfield')">
+      <div class="brand-logo re">RE</div>
+      <h3>Royal Enfield</h3>
+      <p>Bullet, Classic, Meteor, Himalayan</p>
+      <span class="brand-count" id="cnt-Royal-Enfield">0 Products</span>
+    </div>
+    <div class="brand-card" onclick="filterByBrand('Yamaha')">
+      <div class="brand-logo yamaha">Y</div>
+      <h3>Yamaha</h3>
+      <p>FZ, R15, MT-15, Fascino</p>
+      <span class="brand-count" id="cnt-Yamaha">0 Products</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section">
+  <div class="page-header">
+    <h2>Contact Us</h2>
+    <p>We're here to help you find the right part</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Bhagyoday Auto Parts</h3>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><p>College Rd, nr. Simon Hotel<br/>Santrampur, Narsingpur, Gujarat 389260</p></div>
+      <div class="contact-item"><i class="fas fa-phone"></i><p>+91 98257 33113<br/>+91 98256 33115</p></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i><p>bhagyodayautoparts@gmail.com</p></div>
+      <div class="contact-item"><i class="fas fa-clock"></i><p>Mon–Sat: 9:00 AM – 6:00 PM<br/>Sunday: 10:00 AM – 2:00 PM</p></div>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Ask about a product or inquiry..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="alert('Message sent! We will contact you soon.')">
+        Send Message <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-cog"></i></div>
+        <div class="logo-text">
+          <span class="logo-main">Bhagyoday</span>
+          <span class="logo-sub">Auto Parts</span>
+        </div>
+      </div>
+      <p>Your trusted source for quality two-wheeler spare parts since 2014.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('products')">Products</a>
+      <a href="#" onclick="showSection('brands')">Brands</a>
+      <a href="#" onclick="showSection('contact')">Contact</a>
+    </div>
+    <div class="footer-links">
+      <h4>Brand</h4>
+      <a href="#" onclick="filterByBrand('Honda')">Honda</a>
+      <a href="#" onclick="filterByBrand('TVS')">TVS</a>
+      <a href="#" onclick="filterByBrand('Yamaha')">Yamaha</a>
+      <a href="#" onclick="filterByBrand('Hero')">Hero</a>
+    </div>
+    <div class="footer-links">
+      <h4>Categories</h4>
+      <a href="#" onclick="filterByCategory('Oil & Lubricants')">Oil & Lubricants</a>
+      <a href="#" onclick="filterByCategory('Engine Parts')">Engine Parts</a>
+      <a href="#" onclick="filterByCategory('Tyres')">Tyres</a>
+      <a href="#" onclick="filterByCategory('Helmets')">Helmets</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Bhagyoday Auto Parts. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <i class="fas fa-user-shield"></i>
+      <h2>Employee Login</h2>
+      <p>Access the product management panel</p>
+    </div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="Enter username"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="Enter password"/>
+    </div>
+    <p class="login-hint">Demo credentials: <b>admin</b> / <b>bhagyoday123</b></p>
+    <div class="security-notice" style="margin-bottom:12px;">
+      <i class="fas fa-user-shield"></i>
+      <span>Employee session is active only while this panel is open. It resets automatically on close or after 15 min of inactivity.</span>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="loginAdmin()">Login <i class="fas fa-sign-in-alt"></i></button>
+    <p id="loginError" style="color:#e74c3c;text-align:center;margin-top:10px;display:none;">Invalid credentials. Try again.</p>
+  </div>
+</div>
+
+<!-- ADMIN PANEL MODAL -->
+<div class="modal-overlay" id="adminPanelModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closePanel()"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <i class="fas fa-boxes-stacked"></i>
+      <h2>Admin Panel</h2>
+      <p>Manage products, brands, categories & orders</p>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('add', this)">➕ Product</button>
+      <button class="tab-btn" onclick="switchTab('manage', this)">📦 Products</button>
+      <button class="tab-btn" onclick="switchTab('brands', this)">🏷️ Brands</button>
+      <button class="tab-btn" onclick="switchTab('categories', this)">📂 Categories</button>
+      <button class="tab-btn" onclick="switchTab('orders', this)">🧾 Orders</button>
+      <button class="tab-btn" onclick="switchTab('payments', this)">💳 Payments</button>
+    </div>
+
+    <!-- Add Product Tab -->
+    <div id="tabAdd" class="tab-content active">
+      <div class="add-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="pName" placeholder="e.g. Honda Engine Oil 10W-30"/>
+          </div>
+          <div class="form-group">
+            <label>Price (₹) *</label>
+            <input type="number" id="pPrice" placeholder="e.g. 350"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Brand *</label>
+            <select id="pBrand"><option value="">Select Brand</option></select>
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="pCategory"><option value="">Select Category</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="pDesc" rows="3" placeholder="Short product description..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Part Number</label>
+            <input type="text" id="pPartNo" placeholder="e.g. HND-OIL-001"/>
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="pStock" placeholder="e.g. 50"/>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:10px" onclick="addProduct()">
+          <i class="fas fa-plus"></i> Add Product
+        </button>
+        <p id="addSuccess" style="color:#27ae60;text-align:center;margin-top:10px;display:none;font-weight:600;">✓ Product added successfully!</p>
+      </div>
+    </div>
+
+    <!-- Manage Tab -->
+    <div id="tabManage" class="tab-content">
+      <div id="adminProductList"></div>
+    </div>
+
+    <!-- Brands Tab -->
+    <div id="tabBrands" class="tab-content">
+      <div id="adminBrandsList"></div>
+    </div>
+
+    <!-- Categories Tab -->
+    <div id="tabCategories" class="tab-content">
+      <div id="adminCategoriesList"></div>
+    </div>
+
+    <!-- Orders Tab -->
+    <div id="tabOrders" class="tab-content">
+      <div id="adminOrdersList"></div>
+    </div>
+
+    <!-- Payments Tab -->
+    <div id="tabPayments" class="tab-content">
+      <div id="adminPaymentsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2><i class="fas fa-shopping-cart"></i> My Cart</h2>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</div>
+
+<!-- CART TOAST -->
+<div class="cart-toast" id="cartToast">
+  <i class="fas fa-check-circle"></i>
+  <span><b class="toast-name"></b> added to cart!</span>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal modal-wide" style="max-width:560px;">
+    <button class="modal-close" onclick="closePayment()"><i class="fas fa-times"></i></button>
+
+    <!-- STEP 1: Customer Details + Payment Method -->
+    <div id="payStep1">
+      <div class="modal-header">
+        <i class="fas fa-credit-card"></i>
+        <h2>Checkout</h2>
+        <p>Complete your order details</p>
+      </div>
+
+      <!-- Order Summary Strip -->
+      <div class="pay-summary-strip" id="paySummaryStrip"></div>
+
+      <!-- Customer Info -->
+      <div class="pay-section-title"><i class="fas fa-user"></i> Customer Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="payName" placeholder="Your full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="payPhone" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address *</label>
+        <textarea id="payAddress" rows="2" placeholder="House no., Street, Area, City, PIN code"></textarea>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="pay-section-title" style="margin-top:18px;"><i class="fas fa-wallet"></i> Payment Method</div>
+      <div class="pay-methods">
+        <div class="pay-method active" onclick="selectPayMethod(this,'upi')" data-method="upi">
+          <div class="pay-method-icon">📱</div>
+          <div>
+            <div class="pay-method-name">UPI</div>
+            <div class="pay-method-sub">GPay, PhonePe, Paytm</div>
+          </div>
+          <div class="pay-method-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+        <div class="pay-method" onclick="selectPayMethod(this,'card')" data-method="card">
+          <div class="pay-method-icon">💳</div>
+          <div>
+            <div class="pay-method-name">Card</div>
+            <div class="pay-method-sub">Debit / Credit Card</div>
+          </div>
+          <div class="pay-method-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+        <div class="pay-method" onclick="selectPayMethod(this,'cod')" data-method="cod">
+          <div class="pay-method-icon">💵</div>
+          <div>
+            <div class="pay-method-name">Cash on Delivery</div>
+            <div class="pay-method-sub">Pay when you receive</div>
+          </div>
+          <div class="pay-method-check"><i class="fas fa-check-circle"></i></div>
+        </div>
+      </div>
+
+      <!-- UPI Section -->
+      <div id="upiSection" class="pay-extra-section">
+        <div class="shop-upi-box">
+          <div class="shop-upi-label">Pay to Bhagyoday Auto Parts</div>
+          <div class="shop-upi-id"><i class="fas fa-mobile-alt"></i> bhagyodayautoparts@okaxis</div>
+          <div class="shop-upi-name">A/C: Bhagyoday Auto Parts</div>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>Your UPI ID (for reference)</label>
+          <input type="text" id="upiId" placeholder="yourname@upi"/>
+        </div>
+        <div class="upi-apps">
+          <span onclick="setUpiApp('GPay')"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/120px-Google_Pay_Logo.svg.png" alt="GPay"/> GPay</span>
+          <span onclick="setUpiApp('PhonePe')">📲 PhonePe</span>
+          <span onclick="setUpiApp('Paytm')">💰 Paytm</span>
+        </div>
+      </div>
+
+      <!-- Card Section -->
+      <div id="cardSection" class="pay-extra-section" style="display:none;">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" id="cardNum" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" oninput="formatCardNum(this)"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"/>
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="password" id="cardCvv" placeholder="•••" maxlength="3"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Name on Card</label>
+          <input type="text" id="cardName" placeholder="As printed on card"/>
+        </div>
+      </div>
+
+      <!-- COD Section -->
+      <div id="codSection" class="pay-extra-section" style="display:none;">
+        <div class="cod-info">
+          <i class="fas fa-info-circle"></i>
+          <p>Pay in cash when your order is delivered. Our delivery partner will carry a bill.</p>
+        </div>
+        <div class="bank-details-box" style="margin-top:12px;">
+          <div class="bank-detail-title"><i class="fas fa-university"></i> Bank Transfer Option</div>
+          <div class="bank-detail-row"><span>Account Name</span><strong>Bhagyoday Auto Parts</strong></div>
+          <div class="bank-detail-row"><span>Account No.</span><strong>1234 5678 9012 3456</strong></div>
+          <div class="bank-detail-row"><span>IFSC Code</span><strong>SBIN0001234</strong></div>
+          <div class="bank-detail-row"><span>Bank</span><strong>State Bank of India</strong></div>
+          <div class="bank-detail-row"><span>UPI ID</span><strong>bhagyodayautoparts@okaxis</strong></div>
+        </div>
+      </div>
+
+      <p id="payError" style="color:#e74c3c;font-size:13px;margin-top:8px;display:none;"></p>
+      <button class="btn-primary" style="width:100%;margin-top:18px;justify-content:center;font-size:18px;" onclick="processPayment()">
+        <i class="fas fa-lock"></i> Pay Now &nbsp;<span id="payBtnAmount"></span>
+      </button>
+    </div>
+
+    <!-- STEP 2: Processing -->
+    <div id="payStep2" style="display:none;">
+      <div class="pay-processing">
+        <div class="pay-spinner"><i class="fas fa-circle-notch fa-spin"></i></div>
+        <h2>Processing Payment…</h2>
+        <p id="payProcessingMsg">Verifying your details</p>
+        <div class="pay-progress-bar"><div class="pay-progress-fill" id="payProgressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Success -->
+    <div id="payStep3" style="display:none;">
+      <div class="pay-success">
+        <div class="pay-success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Order Placed!</h2>
+        <p>Your order has been confirmed successfully.</p>
+        <div class="pay-order-card" id="payOrderCard"></div>
+        <button class="btn-primary" style="width:100%;margin-top:20px;justify-content:center;" onclick="finishOrder()">
+          <i class="fas fa-home"></i> Continue Shopping
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CUSTOMER LOGIN MODAL -->
+<div class="modal-overlay" id="customerLoginModal">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal-close" onclick="closeCustomerLogin()"><i class="fas fa-times"></i></button>
+    <div id="clStep1">
+      <div class="modal-header">
+        <i class="fas fa-user-circle"></i>
+        <h2>Customer Login</h2>
+        <p>Sign in to view your orders & history</p>
+      </div>
+      <button class="google-btn" onclick="loginWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+      <div class="or-divider"><span>or</span></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="clEmail" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="clPassword" placeholder="Min. 6 characters"/>
+      </div>
+      <p id="clError" style="color:#e74c3c;font-size:13px;margin-bottom:8px;display:none;"></p>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="customerLogin()">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <p class="cl-switch">Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+      <div class="security-notice">
+        <i class="fas fa-shield-alt"></i>
+        <span>Your session is private. Logging out clears all your data from this device.</span>
+      </div>
+    </div>
+
+    <!-- REGISTER STEP -->
+    <div id="clStep2" style="display:none;">
+      <div class="modal-header">
+        <i class="fas fa-user-plus"></i>
+        <h2>Create Account</h2>
+        <p>Register to shop & track your orders</p>
+      </div>
+      <button class="google-btn" onclick="loginWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+      <div class="or-divider"><span>or</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="regName" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input type="tel" id="regPhone" placeholder="10-digit number"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="regEmail" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password *</label>
+        <input type="password" id="regPassword" placeholder="Min. 6 characters"/>
+      </div>
+      <p id="regError" style="color:#e74c3c;font-size:13px;margin-bottom:8px;display:none;"></p>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="customerRegister()">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+      <p class="cl-switch">Already have an account? <a href="#" onclick="showLogin()">Sign in</a></p>
+      <div class="security-notice">
+        <i class="fas fa-lock"></i>
+        <span>Your password is encrypted. Your history is only visible when you are logged in.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY ACCOUNT MODAL -->
+<div class="modal-overlay" id="myAccountModal">
+  <div class="modal modal-wide" style="max-width:620px;">
+    <button class="modal-close" onclick="closeMyAccount()"><i class="fas fa-times"></i></button>
+    <div class="account-header">
+      <div class="account-avatar" id="accountAvatar">👤</div>
+      <div>
+        <h2 id="accountName">Customer</h2>
+        <p id="accountEmail" style="color:var(--text-muted);font-size:14px;"></p>
+      </div>
+      <button class="btn-logout" onclick="logoutCustomer()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+    <div class="private-session-bar">
+      <i class="fas fa-shield-alt"></i>
+      <span>Private session — your data is only visible while you are logged in</span>
+    </div>
+    <div class="account-tabs">
+      <button class="tab-btn active" onclick="switchAccountTab('orders', this)">📦 My Orders</button>
+      <button class="tab-btn" onclick="switchAccountTab('payments', this)">💳 Payments</button>
+      <button class="tab-btn" onclick="switchAccountTab('profile', this)">👤 Profile</button>
+    </div>
+    <div id="accountTabOrders" class="account-tab-content active"></div>
+    <div id="accountTabPayments" class="account-tab-content" style="display:none;"></div>
+    <div id="accountTabProfile" class="account-tab-content" style="display:none;"></div>
+  </div>
+</div>
+
+
+<!-- MOBILE BOTTOM NAV BAR -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
+  <button class="mbn-btn active" id="mbn-home" onclick="mbnNav('home')">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+  </button>
+  <button class="mbn-btn" id="mbn-products" onclick="mbnNav('products')">
+    <i class="fas fa-box-open"></i>
+    <span>Products</span>
+  </button>
+  <button class="mbn-btn" id="mbn-brands" onclick="mbnNav('brands')">
+    <i class="fas fa-tags"></i>
+    <span>Brands</span>
+  </button>
+  <button class="mbn-btn cart-mbn" onclick="openCart()">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="mbn-cart-badge" id="mbnCartBadge" style="display:none;">0</span>
+    <span>Cart</span>
+  </button>
+  <button class="mbn-btn" id="mbn-account" onclick="mbnAccount()">
+    <i class="fas fa-user-circle"></i>
+    <span>Account</span>
+  </button>
+</nav>
+
+<!-- PWA INSTALL BANNER -->
+<div class="pwa-install-banner" id="pwaInstallBanner" style="display:none;">
+  <div class="pwa-banner-left">
+    <div class="pwa-banner-icon">⚙️</div>
+    <div>
+      <div class="pwa-banner-title">Install App</div>
+      <div class="pwa-banner-sub">Add to your home screen</div>
+    </div>
+  </div>
+  <div class="pwa-banner-btns">
+    <button class="pwa-install-btn" id="pwaInstallBtn">Install</button>
+    <button class="pwa-dismiss-btn" onclick="dismissPWA()">✕</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
