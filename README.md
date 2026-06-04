@@ -43,10 +43,3 @@ Built with vanilla HTML, CSS, and JavaScript — no frameworks required.
 - Bottom navigation bar for mobile users
 
 ---
-```
-
-Or visit the **[Live Demo](https://your-username.github.io/bhagyoday-auto-parts)** directly.
-
----
-
-## 📂 Project Structure
